@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Resume</title>
+    <script>
+        // This will trigger the file download
+        window.onload = function() {
+            const downloadUrl = "{{ download_url }}";
+            const redirectUrl = "{% url redirect_url %}";
+
+            // Create an invisible download link and trigger the download
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = '';  // Optional: leave it empty to download with the default name
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Redirect after a short delay to allow the download to start
+            setTimeout(function() {
+                window.location.href = redirectUrl;
+            }, 3000);  // Adjust the delay as needed
+        };
+    </script>
+</head>
+<body>
+   <center>
+    <h3>Your resume is being downloaded...</h3>
+    <p>You will be redirected to your dashboard shortly.</p>
+   </center>
+</body>
+</html>

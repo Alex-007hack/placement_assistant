@@ -1,0 +1,116 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-left align-items-center">
+            <div class="profile-image-container">
+                {% if user.image %}
+                    <img src="{{ user.image.url }}" alt="Profile Image" class="profile-image">
+                {% else %}
+                    <img src="{% static 'images/default_profile.jpg' %}" alt="Default Profile Image" class="profile-image">
+                {% endif %}
+            </div>
+            <h2 class="profile-name">{{ user.username }}</h2>
+            <p class="profile-job-title">ALUMNI</p>
+        </div>
+        <div class="profile-right">
+            <h2 class="profile-details-header">Profile Details</h2>
+            <p class="text-light"><strong>Name:</strong> {{ user.username }}</p>
+            <p class="text-light"><strong>Email:</strong> {{ user.email }}</p>
+            <p class="text-light"><strong>Phone:</strong> {{ user.phone }}</p>
+            <p class="text-light"><strong>Graduation Year:</strong> {{ user.graduation_year }}</p>
+            <p class="text-light"><strong>Course:</strong> {{ user.course }}</p>
+            <p class="text-light"><strong>Specialization:</strong> {{ user.specialization }}</p>
+            <p class="text-light"><strong>Working as:</strong> {{ user.job_title }}</p>
+            <p class="text-light"><strong>Working at:</strong> {{ user.company }}</p>
+            <button type="button" class="update-btn"><a href="/alumni_edit_form">UPDATE</a></button>
+            <br>
+            <a href="/password_change_form" class="reset-password ml-5">Reset Password</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}
+
+<style>
+    .profile-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #1d1d3b;
+    }
+
+    .profile-card {
+        display: flex;
+        background: linear-gradient(to right, #ff4d4d, #4d79ff);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-left, .profile-right {
+        background-color: #1e1e2f;
+        padding: 30px;
+        border-radius: 15px;
+        color: #fff;
+    }
+
+    .profile-image-container {
+        text-align: center;
+    }
+
+    .profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 5px solid #ff4d4d;
+    }
+
+    .profile-name {
+        text-align: center;
+        color: #ff4d4d;
+        margin-top: 10px;
+        font-size: 1.5em;
+    }
+
+    .profile-job-title {
+        text-align: center;
+        color: #fff;
+        font-size: 1.1em;
+    }
+
+    .profile-details-header {
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        color: #ff4d4d;
+    }
+
+    .update-btn a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .update-btn {
+        background-color: #4d79ff;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .reset-password {
+        display: block;
+        margin-top: 10px;
+        text-decoration: none;
+        color: #ff4d4d;
+    }
+
+    .footer-text {
+        text-align: center;
+        color: #fff;
+        margin-top: 20px;
+    }
+</style>

@@ -1,0 +1,17 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+<div class="container1-list">
+    <h2 class="text-light tt">Add Job Posting</h2>
+    <form method="post" class="form-group cont ">
+        {% csrf_token %}
+        <div class="form-types">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="cd mt-3 btn-success">Submit</button>
+    </form>
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

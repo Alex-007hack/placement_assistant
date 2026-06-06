@@ -1,0 +1,18 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<div class="forgot-img p-5">
+    <div class="forgot-password-container">
+        <form class="forgot-password-form" action="" method="POST">
+            
+                    {% csrf_token %}
+                <input type="text" class="forgot-text" placeholder="USername" name="username"><br>
+
+            <button type="submit">Send Reset Link</button>
+        </form>
+    </div>
+</div>
+
+{% endblock  %}
+{% include 'footer.html' %}
+

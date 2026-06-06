@@ -1,0 +1,31 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<div class="news-body min-vh-100 py-5">
+<div class=" container ">
+    <div class="row">
+        <center>
+            <h1 class="py-3 text-light">{{ company.company_name }} - Job Listings</h1>
+        </center>
+
+            {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-card-container">
+                    <div class="job-card">
+                        <h1 class="mb-3">{{ job.title }}</h1>
+                        <p class="justify-content-center text-dark" style="font-size: 15px;">{{ job.description }}</p>
+                        <p class="text-dark" style="font-size: 15px;"><strong>Location:</strong> {{ job.location }}</p>
+                        <p class="text-dark" style="font-size: 15px;"><strong>Posted on:</strong> {{ job.date_posted }}</p>
+                        <a href="{% url 'apply_job' job.id %}" class="btn btn-primary"><strong>Apply</strong></a>
+                    </div>
+                </div>
+            {% endfor %}
+            {% else %}
+                <p>No jobs available.</p>
+            {% endif %}
+        
+    </div>
+</div>
+</div>
+{% endblock %}
+{% include 'footer.html' %}

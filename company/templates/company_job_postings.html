@@ -1,0 +1,28 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+<div class="news-body min-vh-100 p-5">
+    <center><h1 class="text-light py-2">Job Postings</h1></center>
+    <table class="table table-striped table-bordered p-5 bg-light">
+        <thead>
+            <tr>
+                <th class="text-dark">Job Title</th>
+                <th class="text-dark">Description</th>
+                <th class="text-dark">Location</th>
+                <th class="text-dark">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in job_postings %}
+                <tr>
+                    <td class="text-dark">{{ job.title }}</td>
+                    <td class="text-dark">{{ job.description }}</td>
+                    <td class="text-dark">{{ job.location }}</td>
+                    <td ><a href="{% url 'view_job_applications' job_posting_id=job.id %}" class="text-light btn btn-primary">View Applications</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'footer.html' %}
+{% endblock %}

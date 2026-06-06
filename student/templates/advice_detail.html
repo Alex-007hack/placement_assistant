@@ -1,0 +1,30 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+    <center>
+        <h1 class="mb-3">Career Advice Details</h1>
+    </center>
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <th>Advice</th>
+                <th>Given By</th>
+                <th>Date</th>
+            </tr>
+    {% if advices %}
+        {% for advice in advices %}
+            
+                    <tr>
+                        <td>{{ advice.advice }}</td>
+                        <td>{{ advice.given_by.username }}</td>
+                        <td>{{ advice.date_given|date:"F j, Y" }}</td>
+                    </tr>
+               
+        {% endfor %}
+    </tbody>
+</table>
+    {% else %}
+        <p>No Advices Available.</p>
+    {% endif %}
+{% endblock %}
+{% include 'footer.html' %}

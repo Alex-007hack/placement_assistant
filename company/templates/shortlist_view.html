@@ -1,0 +1,56 @@
+{% load static %}
+
+{% block content %}
+    {% include 'header.html' %}
+    <div class="news-body min-vh-100 p-5">
+        <center>
+        <h1 class="text-light p-3">Shortlisted Candidates for {{ job_posting.title }}</h1>
+        </center>
+        {% if shortlisted_applications %}
+            <table class="table table-striped table-bordered p-5 bg-light border-round">
+                <thead>
+                    <tr>
+                        <th class="text-dark">Student</th>
+                        <th class="text-dark">Resume</th>
+                        <th class="text-dark">Status</th>
+                        <th class="text-dark">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in shortlisted_applications %}
+                        <tr>
+                            <td class="text-dark">{{ application.student.username }}</td>
+                            <td class="text-primary">
+                                <a href="{{ application.resume.url }}" class=" btn btn-primary text-light">View Resume</a>
+                            </td>
+                            <td>
+                                {% if application.interview.status == "scheduled" %}
+                                    <span class="text-success">Shortlisted</span>
+                                {% elif application.status == "rejected" %}
+                                    <span class="text-danger">Rejected</span>
+                                {% else %}
+                                    <span class="text-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-warning">
+                                {% if application.interview %}
+                                    {% if application.interview.status == "scheduled" %}
+                                        <a href="{% url 'interview_details' application.id %}" class="text-success mb-3">Scheduled</a><br>
+                                        <a href="{% url 'schedule_interview' application.id %}" class="text-light btn btn-warning">Reschedule Interview</a>
+                                    {% else %}
+                                        <a href="{% url 'schedule_interview' application.id %}" class="text-light btn btn-warning">Reschedule Interview</a>
+                                    {% endif %}
+                                {% else %}
+                                    <a href="{% url 'schedule_interview' application.id %}" class="text-light btn btn-success">Schedule Interview</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h2 class="text-light">No shortlisted candidates found for this job.</h2>
+        {% endif %}
+    </div>
+    {% include 'footer.html' %}
+{% endblock %}

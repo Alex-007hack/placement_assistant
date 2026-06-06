@@ -1,0 +1,27 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<section class="w3l-manage-alumnis">
+    <div class="container py-5">
+        <h2 class="mb-4">Manage Alumni</h2>
+        <div class="row">
+            {% for alumni in alumnis %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{{ alumni.image.url }}" class="card-img-top" style="width: 200px; height: 200px; margin-left: 80px;" alt="{{ alumni.username }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ alumni.username }}</h5>
+                        <p class="card-text"><strong>Email:</strong> {{ alumni.email }}</p>
+                        <p class="card-text"><strong>Phone:</strong> {{ alumni.phone }}</p>
+                        <p class="card-text"><strong>Graduation Year:</strong> {{ alumni.graduation_year }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No alumni available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% include 'footer.html' %}

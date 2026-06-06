@@ -1,0 +1,31 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+<div class="news-body min-vh-100 p-5">
+
+    <h2 class="text-light text-center py-3">Manage Job Offers</h2>
+    <table class="table table-striped table-bordered p-5 bg-light">
+        <tr>
+            <th class="text-dark">Applicant Name</th>
+            <th class="text-dark">Email</th>
+            <th class="text-dark">Phone</th>
+            <th class="text-dark">Job Title</th>
+            <th class="text-dark">Application Date</th>
+            <th class="text-dark">Status</th>
+        </tr>
+        {% for offer in job_offers %}
+        <tr>
+            <td class="text-dark">{{ offer.name }}</td>
+            <td class="text-dark">{{ offer.email }}</td>
+            <td class="text-dark">{{ offer.phone }}</td>
+            <td class="text-dark">{{ offer.job_title }}</td>
+            <td class="text-dark">{{ offer.application_date }}</td>
+            <td class="text-dark">{{ offer.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

@@ -1,0 +1,36 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+    <h1>Scheduled Interviews for {{ request.user.company.company_name }}</h1>
+    <div class="news-body min-vh-100 p-5">
+        <center><h1 class="text-light py-2">Scheduled Interviews</h1></center>
+        <table class="table table-striped table-bordered p-5 bg-light">
+        <thead>
+            <tr>
+                <th class="text-dark">Candidate Name</th>
+                <th class="text-dark">Job Title</th>
+                <th class="text-dark">Interview Date</th>
+                <th class="text-dark">Interview Time</th>
+                <th class="text-dark">Location</th>
+                <th class="text-dark">Status</th>
+                <th class="text-dark">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for interview in scheduled_interviews %}
+                <tr>
+                    <td class="text-dark">{{ interview.job_application.student.username }}</td>
+                    <td class="text-dark">{{ interview.job_application.job_title }}</td>
+                    <td class="text-dark">{{ interview.interview_date }}</td>
+                    <td class="text-dark">{{ interview.interview_time }}</td>
+                    <td class="text-dark">{{ interview.location }}</td>
+                    <td class="text-dark">{{ interview.status }}</td>
+                    <td class="text-dark"><a href="{% url 'update_interview' interview.id %}">Update Status</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+{% include 'footer.html' %}

@@ -1,0 +1,45 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+<div class="news-body min-vh-100">
+    
+    <center><h1 class="text-light py-3">Applications for {{ job_posting.title }}</h1></center>
+    <form method="post" class="p-5">
+        {% csrf_token %}
+        <table class="table table-bordered bg-light table-striped p-5">
+            <thead>
+                <tr>
+                    <th class="text-dark">Student</th>
+                    <th class="text-dark">Resume</th>
+                    <th class="text-dark">Status</th>
+                    <th class="text-dark">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                    <tr>
+                        <td class="text-dark">{{ application.student.username }}</td>
+                        <td class="text-dark"><a href="{{ application.resume.url }}" class="btn btn-primary text-light">View Resume</a></td>
+                        <td class="text-dark">{{ application.status }}</td>
+                        <td class="text-dark">
+                            {% if application.status == 'applied' %}
+                                <button type="submit" name="select_{{ application.id }}" class="btn-success text-light">Select</button>
+                                <button type="submit" name="reject_{{ application.id }}" class="btn-danger text-light">Reject</button>
+                            {% elif application.status == 'selected' %}
+                                <p class="text-light btn btn-success">Selected</p>
+                            {% elif application.status == 'shortlisted' %}
+                                <p class="text-light btn btn-success">Shortlisted</p>
+                            {% else %}
+                                <p class="text-danger">Rejected</p>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}
+

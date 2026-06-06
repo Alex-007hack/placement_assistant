@@ -1,0 +1,29 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+<div class="news-body min-vh-100">
+    <div class="prof_container bg-white my-5">
+        <h1>Company Profile</h1>
+        <div class="profile-info">
+            <div >
+                {% if user.logo %}
+                    <img src="{{ user.logo.url }}" alt="Profile Image" style="width: 300px; height: 90px;">
+
+                {% else %}
+                    <img src="{% static 'images/male.png' %}" alt="Default Profile Image">
+                {% endif %}
+            </div>
+            <br><br>
+            <p><strong>Company Name: </strong> {{ user.company_name }}</p>
+            <p><strong>Description: </strong> {{ user.description }}</p>
+            <p><strong>Address: </strong> {{ user.address }}</p>
+            <button type="button" class="btn btn-primary"><a href="{% url 'company_edit_form' %}" class="text-white">UPDATE</a></button>
+            <br>
+            <a href="/password_change_form" id="forgot-password">Reset Password</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

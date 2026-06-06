@@ -1,0 +1,147 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+<style>
+    label {
+        color: black;
+    }
+    h2 {
+        color: blue;
+    }
+    h1 {
+        color: darkorchid;
+    }
+    input[type="radio"] {
+        display: inline-block; 
+        margin-right: 5px; 
+    }   
+</style>
+
+<div>
+    <center><h1>Resume Builder</h1></center>
+    <form action="/generate_resume" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row ml-5">
+            <h2 class="my-5">Personal Information</h2>
+            <label>Name: <input type="text" name="name" required class="form-control" style="width: 500px;"></label><br>
+            <label>LinkedIn: <input type="url" name="linkedin" class="form-control" style="width: 500px;"></label><br>
+            <label>Phone: <input type="tel" name="phone" required class="form-control" style="width: 500px;"></label><br>
+            <label>Email: <input type="email" name="email" required class="form-control" style="width: 500px;"></label><br>
+            <label>Location: <input type="text" name="location" required class="form-control" style="width: 500px;"></label><br>
+        </div>
+
+        <div class="row ml-5">
+            <div class="col-md-6">
+                <h2 class="my-5">Education</h2>
+                <div id="education">
+                    <div class="edu-entry mb-3 mt-3">
+                        <label>Degree: <input type="text" name="edu_degree" class="form-control" style="width: 500px;"></label><br>
+                        <label>Institution: <input type="text" name="edu_institution" class="form-control" style="width: 500px;"></label><br>
+                        <label>Period: <input type="text" name="edu_period" class="form-control" style="width: 500px;"></label><br>
+                        <label>Details: <input type="text" name="edu_details" class="form-control" style="width: 500px;"></label><br>
+                        <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+                    </div>
+                    <button type="button" class="btn-success" onclick="addEducation()">Add Education</button><br>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2 class="my-5 ml-5">Projects</h2>
+                <div id="projects" class="ml-5">
+                    <div class="project-entry">
+                        <label>Title: <input type="text" name="project_title" class="form-control" style="width: 500px;"></label><br>
+                        <label>Description: <input type="text" name="project_description" class="form-control" style="width: 500px;"></label><br>
+                        <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+                    </div>
+                    <button type="button" class="btn-success" onclick="addProject()">Add Project</button><br>
+                </div>
+            </div>
+        </div>
+
+        <div class="row ml-5 mt-5">
+            <h2 class="mb-5">Work Experience</h2>
+            <div id="work-experience">
+                <div class="work-entry">
+                    <label>Role: <input type="text" name="work_role" class="form-control" style="width: 500px;"></label><br>
+                    <label>Company: <input type="text" name="work_company" class="form-control" style="width: 500px;"></label><br>
+                    <label>Period: <input type="text" name="work_period" class="form-control" style="width: 500px;"></label><br>
+                    <label>Responsibilities (comma-separated): <input type="text" name="work_responsibilities" class="form-control" style="width: 500px;"></label><br>
+                    <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+                </div>
+                <button type="button" class="btn-success" onclick="addWorkExperience()">Add Work Experience</button><br>
+            </div>
+        </div>
+
+        <div class="row ml-5 mt-5">
+            <div class="col-md-6">
+                <h2 class="mb-5">Skills</h2>
+                <label>Technical Skills (comma-separated): <input type="text" name="skills_technical" class="form-control" style="width: 500px;"></label><br>
+                <label>Languages (comma-separated): <input type="text" name="skills_languages" class="form-control" style="width: 500px;"></label><br>
+            </div>
+            <div class="col-md-6">
+                <h2 class="mb-5">Interests</h2>
+                <label>Interests (comma-separated): <input type="text" name="interests" class="form-control" style="width: 500px;"></label><br>
+            </div>
+        </div>
+
+        <div class="row ml-5">
+            <h2 class="mb-3 mt-3">Select Resume Template</h2>
+            <select name="template_type" class="form-control ml-3" style="width: 500px;">
+                <option value="select template" selected>Select Template</option>
+                <option value="template1" >Template 1</option>
+                <option value="template2">Template 2</option>
+            </select>
+        </div>
+
+        <center><button type="submit" class="btn-success my-3">Generate Resume</button></center>
+    </form>
+</div>
+
+<script>
+    function addWorkExperience() {
+        const workExperienceDiv = document.getElementById('work-experience');
+        const newEntry = document.createElement('div');
+        newEntry.className = 'work-entry';
+        newEntry.innerHTML = `
+            <label>Role: <input type="text" name="work_role" class="form-control" style="width: 500px;"></label><br>
+            <label>Company: <input type="text" name="work_company" class="form-control" style="width: 500px;"></label><br>
+            <label>Period: <input type="text" name="work_period" class="form-control" style="width: 500px;"></label><br>
+            <label>Responsibilities (comma-separated): <input type="text" name="work_responsibilities" class="form-control" style="width: 500px;"></label><br>
+            <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+        `;
+        workExperienceDiv.appendChild(newEntry);
+    }
+
+    function addProject() {
+        const projectsDiv = document.getElementById('projects');
+        const newEntry = document.createElement('div');
+        newEntry.className = 'project-entry';
+        newEntry.innerHTML = `
+            <label>Title: <input type="text" name="project_title" class="form-control" style="width: 500px;"></label><br>
+            <label>Description: <input type="text" name="project_description" class="form-control" style="width: 500px;"></label><br>
+            <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+        `;
+        projectsDiv.appendChild(newEntry);
+    }
+
+    function addEducation() {
+        const educationDiv = document.getElementById('education');
+        const newEntry = document.createElement('div');
+        newEntry.className = 'edu-entry';
+        newEntry.innerHTML = `
+            <label>Degree: <input type="text" name="edu_degree" class="form-control" style="width: 500px;"></label><br>
+            <label>Institution: <input type="text" name="edu_institution" class="form-control" style="width: 500px;"></label><br>
+            <label>Period: <input type="text" name="edu_period" class="form-control" style="width: 500px;"></label><br>
+            <label>Details: <input type="text" name="edu_details" class="form-control" style="width: 500px;"></label><br>
+            <button type="button" onclick="removeEntry(this)">Remove</button><br><br>
+        `;
+        educationDiv.appendChild(newEntry);
+    }
+
+    function removeEntry(button) {
+        button.parentElement.remove();
+    }
+</script>
+
+{% endblock %}
+{% include 'footer.html' %}

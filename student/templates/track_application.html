@@ -1,0 +1,81 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+    <title>Track Applications</title>
+    <style>
+        .track-body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .he {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        tr:nth-child(even) {
+            background-color: transparent;
+        }
+        tr:hover {
+            background-color: #e2e2e2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+<div class="track-body">
+    <div class="news-body min-vh-100 p-5">
+        <center><h1 class="text-light py-3">Track Applications</h1></center>
+        <table class="table table-striped bg-light table-bordered p-5">
+            <thead>
+                <tr>
+                    <th class="he text-dark">Company Name</th>
+                    <th class="he text-dark">Job Title</th>
+                    <th class="he text-dark">Date of Application</th>
+                    <th class="he text-dark">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if applications %}
+                {% for application in applications %}
+                    <tr>
+                        <td class="text-dark">{{ application.job.company.company_name }}</td>
+                        <td class="text-dark">{{ application.job_title }}</td>
+                        <td class="text-dark">{{ application.applied_on }}</td>
+                        <td class="text-dark">
+                            {% if application.status == 'shortlisted' %}
+                                Shortlisted
+                                <a href="{% url 'track_application_details' application.id %}" class="ml-3 btn btn-primary">Track Details</a>
+                            {% elif application.status == 'rejected' %}
+                                Rejected
+                            {% elif application.status == 'selected' %}
+                                <p class="text-success">Selected</p>
+                                <a href="{% url 'track_application_details' application.id %}" class=" btn btn-primary">Track Details</a>
+                            {% else %}
+                                Applied
+                            {% endif %}
+                            
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}
+{% include 'footer.html' %}

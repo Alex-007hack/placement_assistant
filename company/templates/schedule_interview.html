@@ -1,0 +1,19 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<div class="news-body min-vh-100 p-5">
+
+    <h1 class="text-light text-center">Schedule an Interview</h1>
+    <form method="post" class="form-group cont mt-5" style="margin-left: 470px;">
+        {% csrf_token %}
+        <div class="form-types">
+            {{ form.as_p }} 
+        </div>
+        <button type="submit" class="cd mt-3 btn-success">Schedule</button>
+    </form>
+
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.personal_info.name }}'s Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+        .contact-info li {
+            margin-bottom: 5px;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .skills div {
+            margin-right: 10px;
+            background-color: #f4f4f4;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ resume.personal_info.name }}</h1>
+    <ul class="contact-info">
+        <li>Email: {{ resume.personal_info.email }}</li>
+        <li>Phone: {{ resume.personal_info.phone }}</li>
+        <li>LinkedIn: <a href="{{ resume.personal_info.linkedin }}">{{ resume.personal_info.linkedin }}</a></li>
+        <li>Location: {{ resume.personal_info.location }}</li>
+    </ul>
+
+    <div class="section">
+        <h2>Work Experience</h2>
+        {% for experience in resume.work_experience %}
+        <div>
+            <h3>{{ experience.position }} at {{ experience.company }}</h3>
+            <p>{{ experience.duration }}</p>
+            <p>{{ experience.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Projects</h2>
+        {% for project in resume.projects %}
+        <div>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Education</h2>
+        {% for education in resume.education %}
+        <div>
+            <h3>{{ education.degree }} from {{ education.institution }}</h3>
+            <p>{{ education.duration }}</p>
+            <p>{{ education.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Skills</h2>
+        <div class="skills">
+            {% for skill in resume.skills_technical %}
+            <div>{{ skill }}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Languages</h2>
+        <div class="skills">
+            {% for language in resume.skills_languages %}
+            <div>{{ language }}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Interests</h2>
+        <p>{{ resume.interests|join:", " }}</p>
+    </div>
+</body>
+</html>

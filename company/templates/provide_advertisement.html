@@ -1,0 +1,26 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<style>
+  .cont{
+    margin-left: 500px;
+  }
+
+</style>
+
+<div class="container1-list">
+
+    <h2 class="text-light text-center p-5">Provide Advertisement</h2>
+    <form method="post" enctype="multipart/form-data" class="form-group cont">
+      {% csrf_token %}
+      <div class="form-types2" style="height: 100vh;">
+        {{ form.as_p }} 
+    </div>
+      <button type="submit" class="btn-success mt-3 cd">Submit</button>
+    </form>
+
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

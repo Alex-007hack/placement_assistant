@@ -1,0 +1,32 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+
+    <div class="prof-body">
+        <div class="prof_container">
+            <div class="profile-info">
+                <div class="image">
+                    <div class="trick">
+                        {% if user.image %}
+                            <img src="{{ user.image.url }}" alt="Profile Image">
+                        {% else %}
+                            <img src="../static/Images/female.png" alt="Default Profile Image" style="width: 150px; height: 150px;">
+                        {% endif %}
+                    </div>
+                </div>
+                <br><br>
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Email Address:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ user.phone }}</p>
+                <p><strong>Course:</strong> {{ user.course }}</p>
+                <p><strong>Specialization:</strong> {{ user.specialization }}</p>
+                <button type="button" style="width: 200px;"><a href="/edit_profile">UPDATE</a></button> <br>
+                <a href="/password_change_form" id="forgot-password">Reset Password</a>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+{% include 'footer.html' %}

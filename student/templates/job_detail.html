@@ -1,0 +1,36 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+    <center>
+        <h1 class="mb-3">Job Opening Details</h1>
+    </center>
+
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Company</th>
+                <th>Posted By</th>
+                <th>Date Posted</th>
+            </tr>
+        {% if jobs %}
+            {% for job in jobs %}
+        
+            <tr>
+                <td>{{ job.title }}</td>
+                <td>{{ job.description }}</td>
+                <td>{{ job.company }}</td>
+                <td>{{ job.posted_by.username }}</td>
+                <td>{{ job.date_posted|date:"F j, Y" }}</td>
+            </tr>
+        {% endfor %}
+    {% else %}
+        <p>No Job Openings are available.</p>
+    {% endif %}
+</tbody>
+
+    </table>
+
+{% endblock %}
+{% include 'footer.html' %}

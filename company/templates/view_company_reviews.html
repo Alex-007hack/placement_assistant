@@ -1,0 +1,39 @@
+{% load static %}
+{% block content %}
+    {% include 'header.html' %}
+    <div class="news-body min-vh-100 p-5">
+        <h1 class="text-light text-center">Reviews for {{ company.company_name }}</h1>
+
+        {% if reviews %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th class="text-light">Student</th>
+                        <th class="text-light">Rating</th>
+                        <th class="text-light">Review</th>
+                        <th class="text-light">Date</th>
+                        <th class="text-light">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in reviews %}
+                        <tr>
+                            <td class="text-light">{{ review.student.username }}</td>
+                            <td class="text-light">{{ review.rating }}</td>
+                            <td class="text-light">{{ review.review }}</td>
+                            <td class="text-light">{{ review.date }}</td>
+                            <td class="text-light">
+                                <a href="{% url 'delete_company_review' review.pk %}">
+                                    <button class="btn btn-danger">Delete</button>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h3 class="text-light text-center py-5">No reviews found for this company.</h3>
+        {% endif %}
+    </div>
+{% endblock %}
+{% include 'footer.html' %}

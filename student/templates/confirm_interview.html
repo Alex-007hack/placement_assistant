@@ -1,0 +1,23 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<div class="news-body min-vh-100 p-5">
+    <h1 class="text-light text-center p-5">Confirm Interview</h1>
+    <h2 class="text-light text-center mb-3">Job Title: {{ interview.job_application.job_title }}</h2>
+    <p class="text-light text-center">Date: {{ interview.interview_date }}</p>
+    <p class="text-light text-center"> Time: {{ interview.interview_time }}</p>
+    <p class="text-light text-center">Location: {{ interview.location }}</p>
+    <p class="text-light text-center mb-5">Notes: {{ interview.notes }}</p>
+
+    <center>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-light text-success">Confirm</button>
+        </form>
+    </center>
+
+</div>
+
+{% endblock %}
+{% include 'footer.html' %}

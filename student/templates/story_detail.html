@@ -1,0 +1,33 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+    <center>
+        <h1 class="mb-3">Success Story Details</h1>
+    </center>
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <th>Title</th>
+                <th>Story</th>
+                <th>Posted By</th>
+                <th>Date Posted</th>
+            </tr>
+    {% if stories %}
+        {% for story in stories %}
+            
+                    <tr>
+                        <td>{{ story.title }}</td>
+                        <td>{{ story.story }}</td>
+                        <td>{{ story.alumni.username }}</td>
+                        <td>{{ story.date_posted|date:"F j, Y" }}</td>
+                    </tr>
+                
+        {% endfor %}
+    {% else %}
+        <p>No Stories available.</p>
+    {% endif %}
+</tbody>
+</table>
+
+{% endblock %}
+{% include 'footer.html' %}

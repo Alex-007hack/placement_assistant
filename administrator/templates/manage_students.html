@@ -1,0 +1,30 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+<section class="w3l-manage-students">
+    <div class="container py-5">
+        <h2 class="mb-4">Manage Students</h2>
+        <div class="row">
+            {% for student in users %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    {% if student.image %}
+                    <img src="{{ student.image.url }}" class="card-img-top" alt="{{ student.username }}" style="width: 150px; height: 200px;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ student.username }}</h5>
+                        <p class="card-text"><strong>Email:</strong> {{ student.email }}</p>
+                        <p class="card-text"><strong>Phone:</strong> {{ student.phone }}</p>
+                        <p class="card-text"><strong>Course:</strong> {{ student.course }}</p>
+                        <p class="card-text"><strong>Specialization:</strong> {{ student.specialization }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No students available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% include 'footer.html' %}

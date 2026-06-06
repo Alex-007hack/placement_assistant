@@ -1,0 +1,31 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+    <center>
+        <h1 class="mb-3">Placement Testimonial Details</h1>
+    </center>
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <th>Testimonials</th>
+                <th>Alumni</th>
+                <th>Date Posted</th>
+            </tr>
+    {% if testimonials %}
+        {% for testimonial in testimonials %}
+            
+                    <tr>
+                        <td>{{ testimonial.testimonial }}</td>
+                        <td>{{ testimonial.alumni.username }}</td>
+                        <td>{{ testimonial.date_posted|date:"F j, Y" }}</td>
+                    </tr>
+                
+        {% endfor %}
+    </tbody>
+</table>
+    {% else %}
+        <p>No Stories available.</p>
+    {% endif %}
+
+{% endblock %}
+{% include 'footer.html' %}

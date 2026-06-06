@@ -1,0 +1,81 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Interviews</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .status-scheduled {
+            color: green;
+        }
+        .status-completed {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div class="news-body min-vh-100 p-5">
+        <center><h1 class="text-light">Track Your Interviews</h1></center>
+
+    {% if interviews %}
+        <table class="table table-striped mt-5 bg-light table-bordered p-5">
+            <thead>
+                <tr>
+                    <th class="text-dark">Job Title</th>
+                    <th class="text-dark">Date</th>
+                    <th class="text-dark">Time</th>
+                    <th class="text-dark">Location</th>
+                    <th class="text-dark">Notes</th>
+                    <th class="text-dark">Status</th>
+                    <th class="text-dark">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for interview in interviews %}
+                    <tr>
+                        <td class="text-dark">{{ interview.job_application.job_title }}</td>
+                        <td class="text-dark">{{ interview.interview_date|date:"F j, Y" }}</td>
+                        <td class="text-dark">{{ interview.interview_time|time:"H:i" }}</td>
+                        <td class="text-dark">{{ interview.location }}</td>
+                        <td class="text-dark">{{ interview.notes }}</td>
+                        <td class="{% if interview.status == 'scheduled' %}status-scheduled{% else %}status-completed{% endif %} text-success ">
+                            {{ interview.status|capfirst }}
+                        </td>
+                        <td class="text-light">
+                            {% if interview.status == 'scheduled' %}
+                                {% if interview.date > current_time %}
+                                    <a href="{% url 'confirm_interview' interview.id %}" class="text-light btn btn-success">Confirm</a>
+                                    <a href="{% url 'cancel_interview' interview.pk %}" class="text-light btn btn-danger">Cancel</a>
+                                {% else %}
+                                    <p class=" text-success">Scheduled</p>
+                                {% endif %}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-warning mt-5">You have no scheduled interviews at the moment.</p>
+    {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}
+{% include 'footer.html' %}
